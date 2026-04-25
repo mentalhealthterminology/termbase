@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mental Health Termbase | 心理健康術語庫</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'Segoe UI',Tahoma,Geneva,Verdana,sans-serif;background:#eef6e8;color:#333;line-height:1.6;}
+.header{background:linear-gradient(160deg,#14300a 0%,#1e4a10 25%,#2d6618 55%,#3e8425 80%,#4a9630 100%);padding:44px 20px 34px;text-align:center;color:#fff;position:relative;overflow:hidden;}
+.header::before{content:'';position:absolute;top:-50%;left:-50%;width:200%;height:200%;background:radial-gradient(ellipse at 30% 50%,rgba(255,255,255,0.04) 0%,transparent 60%);pointer-events:none;}
+.logo{font-size:52px;margin-bottom:8px;filter:drop-shadow(0 2px 4px rgba(0,0,0,0.2));}
+.header h1{font-size:30px;font-weight:700;letter-spacing:0.5px;margin-bottom:8px;text-shadow:0 2px 8px rgba(0,0,0,0.15);}
+.header .subtitle{font-size:14px;opacity:0.92;margin-bottom:3px;font-weight:400;}
+.header .subtitle-cn{font-size:13px;opacity:0.82;margin-bottom:6px;}
+.header .author{font-size:12px;opacity:0.65;margin-bottom:22px;}
+.stats-bar{display:inline-flex;gap:28px;background:rgba(0,0,0,0.18);backdrop-filter:blur(4px);padding:11px 32px;border-radius:30px;flex-wrap:wrap;justify-content:center;}
+.stat{display:flex;align-items:center;gap:6px;font-size:13.5px;white-space:nowrap;}
+.stat .num{background:#fff;color:#1e4a10;font-weight:700;border-radius:10px;padding:2px 10px;font-size:13px;min-width:22px;text-align:center;}
+.container{max-width:1100px;margin:0 auto;padding:24px 18px 40px;}
+.filter-bar{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px;align-items:center;}
+.search-box{flex:1;min-width:220px;padding:10px 16px 10px 38px;border:2px solid #c1d9b2;border-radius:10px;font-size:14px;outline:none;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='%23888' viewBox='0 0 16 16'%3E%3Cpath d='M11.742 10.344a6.5 6.5 0 1 0-1.397 1.398h-.001l3.85 3.85a1 1 0 0 0 1.415-1.414l-3.85-3.85zm-5.242.656a5 5 0 1 1 0-10 5 5 0 0 1 0 10z'/%3E%3C/svg%3E") no-repeat 12px center;transition:border-color .2s;}
+.search-box:focus{border-color:#3e8425;}
+.cat-btn{padding:7px 16px;border:2px solid #3e8425;border-radius:22px;background:#fff;color:#1e4a10;cursor:pointer;font-size:12.5px;font-weight:600;transition:all .2s;white-space:nowrap;}
+.cat-btn:hover,.cat-btn.active{background:#3e8425;color:#fff;}
+.showing{font-size:13px;color:#777;margin-bottom:14px;}
+.showing strong{color:#2d6618;}
+.card{background:#fff;border-radius:14px;margin-bottom:11px;box-shadow:0 2px 10px rgba(30,74,16,0.06);overflow:hidden;transition:box-shadow .25s;}
+.card:hover{box-shadow:0 4px 20px rgba(30,74,16,0.1);}
+.card-head{display:flex;align-items:center;padding:15px 20px;cursor:pointer;user-select:none;gap:14px;}
+.badge{background:linear-gradient(135deg,#2d6618,#3e8425);color:#fff;padding:6px 13px;border-radius:22px;font-size:11.5px;font-weight:700;white-space:nowrap;letter-spacing:0.3px;flex-shrink:0;}
+.card-info{flex:1;min-width:0;}
+.card-en{font-size:16.5px;font-weight:650;color:#1a1a1a;}
+.card-cn{font-size:12.5px;color:#3e8425;margin-top:2px;}
+.card-tags{display:flex;gap:7px;align-items:center;flex-wrap:wrap;flex-shrink:0;}
+.tag-ab{background:#e2efda;color:#1e4a10;padding:4px 10px;border-radius:6px;font-size:11.5px;font-weight:700;letter-spacing:0.3px;}
+.tag-cat{background:#f0f7ec;color:#2d6618;border:1.5px solid #b3d1a0;padding:4px 12px;border-radius:6px;font-size:11.5px;font-weight:500;}
+.arrow{font-size:12px;color:#3e8425;transition:transform .3s;flex-shrink:0;margin-left:4px;}
+.card.open .arrow{transform:rotate(180deg);}
+.card-body{display:none;padding:0 20px 22px;border-top:1.5px solid #e8f0e2;}
+.card.open .card-body{display:block;}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:16px;}
+.sec{background:#f6faf3;padding:16px 18px;border-radius:10px;}
+.sec.fw{grid-column:1/-1;}
+.sec-label{font-size:10.5px;font-weight:700;color:#7a9a3a;letter-spacing:1.2px;text-transform:uppercase;margin-bottom:9px;display:flex;align-items:center;gap:5px;}
+.sec p{font-size:13.5px;line-height:1.65;color:#333;}
+.sec .cn{font-size:12.8px;color:#666;margin-top:7px;line-height:1.6;}
+.pos-tag{display:inline-block;background:#3e8425;color:#fff;padding:4px 14px;border-radius:7px;font-size:13px;font-weight:600;}
+.coll-tags{display:flex;flex-wrap:wrap;gap:7px;}
+.coll-tag{background:#e5f2de;border:1.5px solid #aecf9a;color:#1e4a10;padding:5px 13px;border-radius:7px;font-size:12px;line-height:1.4;}
+.no-data{color:#aaa;font-style:italic;font-size:13px;}
+.scroll-btn{position:fixed;bottom:28px;right:28px;width:46px;height:46px;background:linear-gradient(135deg,#2d6618,#3e8425);color:#fff;border:none;border-radius:50%;font-size:22px;cursor:pointer;display:none;align-items:center;justify-content:center;box-shadow:0 4px 16px rgba(30,74,16,0.3);z-index:100;transition:transform .2s;}
+.scroll-btn:hover{transform:scale(1.1);}
+.scroll-btn.show{display:flex;}
+.footer{text-align:center;padding:24px;color:#999;font-size:11.5px;border-top:1px solid #dce9d4;}
+@media(max-width:768px){.header h1{font-size:21px;}.stats-bar{gap:12px;padding:10px 18px;flex-direction:column;}.grid{grid-template-columns:1fr;}.card-head{flex-wrap:wrap;}.card-tags{margin-top:6px;width:100%;}.filter-bar{flex-direction:column;}.search-box{min-width:100%;}.cat-btn{font-size:11px;padding:6px 12px;}}
+</style>
+</head>
+<body>
+
+<div class="header">
+<div class="logo">🌿</div>
+<h1>Mental Health Termbase | 心理健康術語庫</h1>
+<div class="subtitle">A Bilingual Terminology Resource for Mental Health Professionals</div>
+<div class="subtitle-cn">心理健康專業雙語術語資源</div>
+<div class="author">Created by Szeto Nok Yan &amp; Tuo Zhouyu</div>
+<div class="stats-bar">
+<div class="stat">📚 Total Terms 術語總數 <span class="num">20</span></div>
+<div class="stat">📁 Categories 類別 <span class="num">4</span></div>
+<div class="stat">🌐 Languages 語言 <span class="num">3</span></div>
+</div>
+</div>
+
+<div class="container">
+<div class="filter-bar">
+<input class="search-box" id="search" placeholder="Search terms... 搜尋術語..." oninput="render()">
+<button class="cat-btn active" data-cat="all" onclick="setCat(this)">All 全部</button>
+<button class="cat-btn" data-cat="Psychiatric Disorders" onclick="setCat(this)">Psychiatric Disorders</button>
+<button class="cat-btn" data-cat="Therapies & Interventions" onclick="setCat(this)">Therapies &amp; Interventions</button>
+<button class="cat-btn" data-cat="Promotion & Prevention" onclick="setCat(this)">Promotion &amp; Prevention</button>
+<button class="cat-btn" data-cat="Assessment Tools" onclick="setCat(this)">Assessment Tools</button>
+</div>
+<div class="showing" id="showing"></div>
+<div id="list"></div>
+</div>
+
+<button class="scroll-btn" id="scrollBtn" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+<div class="footer">Mental Health Termbase | 心理健康術語庫 — Created by Szeto Nok Yan &amp; Tuo Zhouyu</div>
+
+<script>
+const T=[
+{id:"MH-01",en:"Depression",tc:"抑鬱症",sc:"抑郁症",cat:"Psychiatric Disorders",domain:"Psychiatric Disorders",domainCn:"心理障礙類別",pos:"Noun 名詞",abbr:"",
+def:"A common mental disorder, involves a depressed mood or loss of pleasure or interest in activities for long periods of time.",
+defCn:"一種常見的精神障礙，涉及持續的情緒低落或對活動失去興趣或樂趣。",
+coll:["Major Depressive Disorder (MDD) 重度憂鬱症","Persistent Depressive Disorder (PDD) 持續性憂鬱症","Premenstrual Dysphoric Disorder (PMDD) 經前不快症","Seasonal Affective Disorder (SAD) 季節性情感障礙","Postpartum Depression 產後抑鬱症"],
+ety:'Depression derives from Latin "deprimere", meaning "to press down".',
+etyCn:"Depression 源於拉丁語「deprimere」，意為「往下壓」。",
+rem:"Depression affects about 5% of men and 10% of women in developed countries. In adults, the first episode of depression most likely happens between ages 20–40. In 2006, the World Health Organization predicted that 20 years later, depression would become the second biggest burden of disease, second to heart disease.",
+remCn:"在已開發國家中，約5%的男性和10%的女性受到抑鬱症的影響。成年人中，第一次抑鬱發作最可能發生在20至40歲之間。2006年，世界衞生組織預測20年後，抑鬱症將成為僅次於心臟病的第二大疾病負擔。"},
+
+{id:"MH-02",en:"Anxiety Disorders",tc:"焦慮症",sc:"焦虑症",cat:"Psychiatric Disorders",domain:"Psychiatric Disorders",domainCn:"心理障礙類別",pos:"Noun 名詞",abbr:"",
+def:"People with anxiety disorders often experience fear and worry that is both intense and excessive. These feelings are typically accompanied by physical tension and other behavioural and cognitive symptoms. They are difficult to control, cause significant distress and can last a long time if untreated. Anxiety disorders can impair a person's family, social and school or working life.",
+defCn:"焦慮症患者經常感到強烈且過度的恐懼和擔憂。這些感覺通常伴隨著身體緊張及其他行為和認知症狀，難以控制，並造成顯著的困擾。如果不加以治療，可能會持續很長時間。焦慮症可能影響個人的家庭、社會、學校或工作生活。",
+coll:["Generalized Anxiety Disorder (GAD) 廣泛性焦慮症","Separation Anxiety Disorder 分離焦慮症"],
+ety:'Anxiety derives from Latin "anxius", meaning "worried".',
+etyCn:"Anxiety 源於拉丁語「anxius」，意為「擔憂的」。",
+rem:"There are 2 major features of an anxiety disorder:\n1. In terms of thought: a highly distressing and excessive worry and anticipation of impending danger with little chance to escape.\n2. Physical symptoms: e.g. fast heartbeat, fast breathing, chest and abdominal discomfort, muscle tension, dry mouth, and sweating.",
+remCn:"焦慮症有兩大特徵：\n1.「思想」方面：以高度痛苦以及過度的擔憂和對即將到來的危險的預期為主。\n2.「生理」方面：症狀如心跳加速、呼吸急促、胸腹不適、肌肉緊張、口乾和出汗。"},
+
+{id:"MH-03",en:"Schizophrenia",tc:"精神分裂症",sc:"精神分裂症",cat:"Psychiatric Disorders",domain:"Psychiatric Disorders",domainCn:"心理障礙類別",pos:"Noun 名詞",abbr:"SCZ",
+def:"A psychotic disorder is a kind of brain disease. Disturbance in functioning of different neurons manifests mainly as disturbances of thinking and perception, which commonly lead to marked change in speech, behaviour and emotions.",
+defCn:"精神分裂症是一種腦部疾病。腦內不同區域的神經功能失調，主要表現為思維和感知障礙，通常導致言語、行為和情緒的顯著變化。",
+coll:["Psychosis 精神病","Delusional Disorder 妄想症"],
+ety:'Schizophrenia derives from German "schizophrenie", meaning "splitting of the mind".',
+etyCn:"Schizophrenia 源於德語「schizophrenie」，意為「心智的分裂」。",
+rem:"The term was coined by Swiss psychiatrist Eugen Bleuler (1857–1939), from Latinized form of Greek skhizein \"to split\" and phrēn \"mind\".",
+remCn:"這個詞由瑞士精神科醫生 Eugen Bleuler（1857–1939）創造，源自希臘語 skhizein「分裂」和 phrēn「心智」的拉丁化形式。"},
+
+{id:"MH-04",en:"Post-Traumatic Stress Disorder",tc:"創傷後壓力症",sc:"创伤后应激障碍",cat:"Psychiatric Disorders",domain:"Psychiatric Disorders",domainCn:"心理障礙類別",pos:"Noun 名詞",abbr:"PTSD",
+def:"Post-traumatic stress disorder (PTSD) is an anxiety disorder which develops after experiencing an exceptionally threatening or catastrophic event, e.g. natural disaster, serious accident, witnessing violent death of others, or being a victim of violent crime. The major symptoms are intrusive memory of the traumatic event, avoidance of situations that are reminders of the trauma, and hyper-arousal symptoms such as being easily startled and hypervigilance.",
+defCn:"創傷後壓力症是一種焦慮症，在經歷特別具威脅性或災難性事件後發展而成，例如自然災害、嚴重事故、目睹他人暴力死亡或成為暴力犯罪的受害者。主要症狀包括對創傷事件的侵入性記憶、迴避引起創傷回憶的情境，以及過度警覺症狀如容易受驚和過度警戒。",
+coll:["Shell Shock 炸彈震盪","Soldier’s Heart 士兵心臟","Combat Neurosis戰爭性神經官能症" ],
+ety:'Traumatic derives from Latin "traumaticus", meaning "pertaining to a wound".',
+etyCn:"Traumatic 源於拉丁語「traumaticus」，意為「與傷口有關的」。",
+rem:"The term posttraumatic stress disorder (PTSD) has become a household name since it first appeared in 1980 in the third edition of the Diagnostic and Statistical Manual of Mental Disorders (DSM-III) published by the American Psychiatric Association. In the collective mind, this diagnosis is associated with the legacy of the Vietnam War.",
+remCn:"創傷後壓力症（PTSD）自1980年首次出現在美國精神醫學學會出版的《精神疾病診斷與統計手冊》第三版（DSM-III）以來，已成為家喻戶曉的名稱。在集體記憶中，這個診斷與越南戰爭的歷史遺產密切相關。"},
+
+{id:"MH-05",en:"Obsessive-Compulsive and Related Disorders",tc:"強迫症及相關疾患",sc:"强迫症及相关障碍",cat:"Psychiatric Disorders",domain:"Psychiatric Disorders",domainCn:"心理障礙類別",pos:"Noun 名詞",abbr:"OCRD",
+def:"A group of mental disorders characterised by the presence of obsessions (intrusive, unwanted thoughts) and/or compulsions (repetitive behaviors or mental acts performed to reduce anxiety).",
+defCn:"一組精神障礙，特徵為強迫思想（入侵性、不想要的想法）及/或強迫行為（重複性行為或為減輕焦慮而執行的心理活動）。",
+coll:["Obsessive-Compulsive Disorder (OCD) 強迫症","Body Dysmorphic Disorder (BDD) 身體變形障礙症","Trichotillomania 拔毛症"],
+ety:'Obsessive-Compulsive derives from Latin "obsidere" and "compellere", meaning to besiege and to force.',
+etyCn:"Obsessive-Compulsive 源於拉丁語「obsidere」意為「包圍」，「compellere」意為「強迫」。",
+rem:"DSM-5 classifies this group of disorders separately from anxiety disorders.",
+remCn:"DSM-5將此類障礙從焦慮症中獨立分類。"},
+
+{id:"MH-06",en:"Neurodevelopmental Disorders",tc:"神經發展障礙",sc:"神经发育障碍",cat:"Psychiatric Disorders",domain:"Psychiatric Disorders",domainCn:"心理障礙類別",pos:"Noun 名詞",abbr:"",
+def:"A group of conditions that begin in early childhood and affect brain development, leading to difficulties in learning, communication, social interaction, and behavior control.",
+defCn:"一組始於兒童早期的疾病，影響大腦發育，導致在學習、溝通、社交互動及行為控制方面出現困難。",
+coll:["Autism Spectrum Disorder (ASD) 自閉症譜系障礙","Attention Deficit Hyperactivity Disorder (ADHD) 注意力不足過動症","Specific Learning Disorder 特定學習障礙"],
+ety:'Neurodevelopmental derives from Greek "neuron", meaning "nerve".',
+etyCn:"Neurodevelopmental 源於希臘語「neuron」，意為「神經」。",
+rem:"Typically onset in early childhood, requiring early intervention and support.",
+remCn:"通常在兒童早期發病，需要早期介入和支持。"},
+
+{id:"MH-07",en:"Cognitive Behavioral Therapy",tc:"認知行為治療",sc:"认知行为疗法",cat:"Therapies & Interventions",domain:"Therapies and Interventions",domainCn:"治療與介入方式",pos:"Noun 名詞",abbr:"CBT",
+def:"An evidence-based psychotherapeutic treatment that aims to change one's thoughts and behaviors.",
+defCn:"一種循證的心理治療方法，旨在改變個人的想法和行為。",
+coll:[],
+ety:"",etyCn:"",
+rem:"It is endorsed by the National Institute for Health and Clinical Excellence (NICE) and American Psychological Association (APA) to be effective in treating various psychological disorders, including depression, anxiety disorders such as panic disorder, phobia, generalized anxiety disorder, post-traumatic stress disorder and obsessive compulsive disorder, as well as helpful for people with bulimia and substance abuse.",
+remCn:"被英國國家健康與臨床卓越研究院（NICE）及美國心理學會（APA）認可，對治療多種心理障礙有效，包括抑鬱症、焦慮症（如恐慌症、恐懼症、廣泛性焦慮症）、創傷後壓力症和強迫症，以及對暴食症和物質濫用的患者有幫助。"},
+
+{id:"MH-08",en:"Interpersonal Psychotherapy",tc:"人際心理治療",sc:"人际心理治疗",cat:"Therapies & Interventions",domain:"Therapies and Interventions",domainCn:"治療與介入方式",pos:"Noun 名詞",abbr:"IPT",
+def:"Interpersonal psychotherapy is a time-limited, focused, and evidence-based approach to treat mood disorders. The main goal of IPT is to improve the quality of a client's interpersonal relationships and social functioning. It aims to help reduce overall distress.",
+defCn:"人際心理治療是一種有時限的、聚焦的、循證的治療情緒障礙方法。IPT的主要目標是改善患者人際關係和社會功能的品質，旨在幫助減少整體困擾。",
+coll:[],
+ety:"",etyCn:"",
+rem:"IPT consists of 4 key strategies, including facilitation of affect, communication analysis, role playing, and decision analysis.",
+remCn:"IPT包含4項關鍵策略，包括情感促進、溝通分析、角色扮演和決策分析。"},
+
+{id:"MH-09",en:"Family Therapy",tc:"家庭治療",sc:"家庭治疗",cat:"Therapies & Interventions",domain:"Therapies and Interventions",domainCn:"治療與介入方式",pos:"Noun 名詞",abbr:"",
+def:"A form of psychotherapy that focuses on improving communication and resolving conflicts within family systems. It views the family as an interconnected unit rather than focusing solely on individual family members' psychological concerns.",
+defCn:"一種以改善家庭內部溝通及解決衝突為重點的心理治療形式。它將家庭視為一個相互連結的整體，而非僅關注個別家庭成員的心理問題。",
+coll:["Systemic Family Therapy 系統家庭治療","Family Systems Therapy 家庭系統治療","Marital and Family Therapy 婚姻和家庭治療"],
+ety:"",etyCn:"",
+rem:"Effective in treating adolescent behavioral problems, family conflicts, substance abuse and other issues.",
+remCn:"在治療青少年行為問題、家庭衝突、物質濫用等問題方面有效。"},
+
+{id:"MH-10",en:"Dialectical Behavior Therapy",tc:"辯證行為治療",sc:"辩证行为疗法",cat:"Therapies & Interventions",domain:"Therapies and Interventions",domainCn:"治療與介入方式",pos:"Noun 名詞",abbr:"DBT",
+def:"A type of cognitive-behavioral therapy that emphasizes the balance between acceptance and change. It is particularly effective for individuals with borderline personality disorder and those with suicidal behaviors.",
+defCn:"一種認知行為治療，強調接受與改變之間的平衡。它對邊緣型人格障礙患者及有自殺行為的人特別有效。",
+coll:["Behavioral Therapy 行為治療","Cognitive Therapy 認知治療","Group DBT 團體辯證行為治療"],
+ety:'Dialectical derives from Greek "dialektikos", meaning "dialectical".',
+etyCn:"Dialectical 源自希臘語「dialektikos」，意為「辯證的」。",
+rem:"Includes four core modules: mindfulness, interpersonal effectiveness, emotion regulation, and distress tolerance.",
+remCn:"包含四個核心模組：正念、人際效能、情緒調節和痛苦忍受。"},
+
+{id:"MH-11",en:"Electroconvulsive Therapy",tc:"電痙攣療法",sc:"电痉挛疗法",cat:"Therapies & Interventions",domain:"Therapies and Interventions",domainCn:"治療與介入方式",pos:"Noun 名詞",abbr:"ECT",
+def:"A medical treatment for severe mental disorders in which a small electric current is passed through the brain to induce a brief seizure. It is used when other treatments such as medication and psychotherapy have not been effective.",
+defCn:"一種針對嚴重精神障礙的醫療治療方法，通過向大腦傳送微小電流以誘發短暫的痙攣發作。當藥物和心理治療等其他治療方法無效時使用。",
+coll:["Modified ECT 改良式電痙攣治療"],
+ety:'Electroconvulsive derives from Greek "electron" and "convulsio".',
+etyCn:"Electroconvulsive 源自希臘語「electron」意為「電」及「convulsio」意為「痙攣」。",
+rem:"Modern ECT is performed under anesthesia and muscle relaxants, with significantly improved safety.",
+remCn:"現代ECT在麻醉和肌肉鬆弛劑下進行，安全性顯著提高。"},
+
+{id:"MH-12",en:"Mindfulness",tc:"靜觀",sc:"正念",cat:"Promotion & Prevention",domain:"Mental Health Promotion and Prevention",domainCn:"心理健康促進與預防",pos:"Noun 名詞",abbr:"",
+def:"Mindfulness is the awareness that arises from paying attention on purpose, in the present moment, nonjudgmentally.",
+defCn:"靜觀是一種刻意地、不加判斷地關注當下所產生的覺察。",
+coll:["Mindfulness Interventions 靜觀介入","Mindfulness Practices 靜觀練習"],
+ety:"",etyCn:"",
+rem:"Practices of mindfulness includes body scan, mindful stretching, sitting, and walking meditation.",
+remCn:"靜觀練習包括身體掃描、正念伸展、坐禪和行走冥想。"},
+
+{id:"MH-13",en:"Positive Psychology",tc:"正向心理學",sc:"正向心理学",cat:"Promotion & Prevention",domain:"Mental Health Promotion and Prevention",domainCn:"心理健康促進與預防",pos:"Noun 名詞",abbr:"",
+def:"Positive Psychology focuses on the exploration of the two missions of helping people to lead more fulfilling lives, and facilitating people to identify and develop their abilities, and also in the promotion of developing positive psychology both in the society and in the individual.",
+defCn:"正向心理學著重探索兩大使命：幫助人們過上更充實的生活，以及促進人們識別和發展自身能力，同時推動在社會和個人層面發展正向心理學。",
+coll:[],
+ety:"",etyCn:"",
+rem:"Positive psychology consists of positive thinking and positive personality.",
+remCn:"正向心理學由正向思維和正向人格組成。"},
+
+{id:"MH-14",en:"Mental Health Literacy",tc:"心理健康素養",sc:"心理健康素养",cat:"Promotion & Prevention",domain:"Mental Health Promotion and Prevention",domainCn:"心理健康促進與預防",pos:"Noun 名詞",abbr:"",
+def:"The knowledge and beliefs about mental disorders which aid their recognition, management, or prevention. It includes understanding how to obtain and maintain good mental health, and knowing how to seek help for mental health problems.",
+defCn:"有關精神障礙的知識和信念，有助於識別、管理或預防。包括了解如何獲得和維持良好的心理健康，以及知道如何尋求心理健康問題的幫助。",
+coll:["Mental Health Knowledge 精神健康知識","Mental Health Awareness 心理健康意識","Mental Health Education 心理健康教育"],
+ety:"",etyCn:"",
+rem:"Improving mental health literacy is a key strategy for preventing mental disorders and promoting overall mental health.",
+remCn:"提升心理健康素養是預防精神障礙和促進整體心理健康的關鍵策略。"},
+
+{id:"MH-15",en:"Suicide Prevention Programs",tc:"自殺預防計劃",sc:"自杀预防计划",cat:"Promotion & Prevention",domain:"Mental Health Promotion and Prevention",domainCn:"心理健康促進與預防",pos:"Noun 名詞",abbr:"",
+def:"Structured interventions designed to reduce the risk of suicide and suicidal behaviors. These programs include awareness campaigns, training for professionals, crisis hotlines, and support services for individuals at risk.",
+defCn:"旨在降低自殺和自殺行為風險的結構化干預措施。這些計劃包括提高意識運動、專業人員培訓、危機熱線及為高風險個人提供的支持服務。",
+coll:["Suicide Intervention 自殺干預","Crisis Prevention 危機預防","Mental Health Crisis Services 精神健康危機服務"],
+ety:'Suicide derives from Latin "suicidium", meaning "suicide".',
+etyCn:"Suicide 源自拉丁語「suicidium」，意為「自殺」。",
+rem:"The World Health Organization lists suicide prevention as one of the global mental health priorities.",
+remCn:"世界衞生組織將自殺預防列為全球心理健康優先事項之一。"},
+
+{id:"MH-16",en:"Workplace Mental Health Programs",tc:"職場心理健康計劃",sc:"职场心理健康计划",cat:"Promotion & Prevention",domain:"Mental Health Promotion and Prevention",domainCn:"心理健康促進與預防",pos:"Noun 名詞",abbr:"",
+def:"Initiatives implemented by organizations to support the mental health and well-being of employees. These may include mental health awareness campaigns, counseling services, and creating a supportive work environment.",
+defCn:"組織實施的旨在支持員工心理健康和福祉的措施。包括心理健康意識運動、諮詢服務及創建支持性的工作環境。",
+coll:["Employee Assistance Programs (EAP) 員工援助計劃","Workplace Stress Management 職場壓力管理","Mental Health Support Services 心理健康支持服務"],
+ety:"",etyCn:"",
+rem:"Effectively reduce employee absenteeism, improve productivity, and enhance the overall work environment.",
+remCn:"有效減少員工缺勤，提高生產力，改善整體工作環境。"},
+
+{id:"MH-17",en:"Patient Health Questionnaire-9",tc:"病人健康狀況問卷-9",sc:"患者健康状况问卷-9",cat:"Assessment Tools",domain:"Assessment and Diagnostic Tools",domainCn:"心理健康評估與診斷工具",pos:"Noun 名詞",abbr:"PHQ-9",
+def:"The Patient Health Questionnaire-9, a simple self-administered tool of proven validity and reliability, is a commonly used screening instrument for depression in primary care practice.",
+defCn:"PHQ-9 是一種簡單易用的自評工具，具有經證實的有效性和可靠性，是初級保健實踐中常用的抑鬱症篩查工具。",
+coll:[],
+ety:"",etyCn:"",
+rem:"The 9 items on this instrument are based on the Diagnostic and Statistical Manual of Mental Disorders Fourth Edition (DSM-IV) diagnostic criteria.",
+remCn:"該工具的9個項目基於《精神疾病診斷與統計手冊》第四版（DSM-IV）的診斷標準。"},
+
+{id:"MH-18",en:"Generalized Anxiety Disorder 7-Item Scale",tc:"廣泛性焦慮症七項量表",sc:"广泛性焦虑症七项量表",cat:"Assessment Tools",domain:"Assessment and Diagnostic Tools",domainCn:"心理健康評估與診斷工具",pos:"Noun 名詞",abbr:"GAD-7",
+def:"A brief self-report questionnaire used to screen and assess the severity of generalized anxiety disorder symptoms in adults. It consists of 7 items rated on a 4-point scale.",
+defCn:"一種簡短的自我報告問卷，用於篩查和評估成人廣泛性焦慮症症狀的嚴重程度。由7個項目組成，採用4分制評分。",
+coll:["Anxiety Screening Tool 焦慮篩查工具","Emotional Assessment Scale 情緒評估量表"],
+ety:"",etyCn:"",
+rem:"Widely used in primary health care and mental health settings, taking less than 5 minutes to complete.",
+remCn:"廣泛應用於初級衞生保健和心理健康場所，完成時間不到5分鐘。"},
+
+{id:"MH-19",en:"Autism Diagnostic Observation Schedule, Second Edition",tc:"自閉症診斷觀察量表第二版",sc:"自闭症诊断观察量表第二版",cat:"Assessment Tools",domain:"Assessment and Diagnostic Tools",domainCn:"心理健康評估與診斷工具",pos:"Noun 名詞",abbr:"ADOS-2",
+def:"A standardized assessment tool used to evaluate communication, social interaction, play, and restricted and repetitive behaviors in individuals suspected of having autism spectrum disorder.",
+defCn:"一種標準化評估工具，用於評估疑似自閉症譜系障礙個體的溝通、社交互動、遊戲及受限和重複性行為。",
+coll:["Autism Assessment Tool 自閉症評估工具","Developmental Disorder Diagnostic Scale 發展障礙診斷量表"],
+ety:"",etyCn:"",
+rem:"Requires administration by professionally trained assessors, suitable for ages from preschool to adulthood.",
+remCn:"需由受過專業訓練的評估人員施測，適用於學前至成人年齡。"},
+
+{id:"MH-20",en:"Mini-Mental State Examination",tc:"簡易精神狀態檢查",sc:"简易精神状态检查",cat:"Assessment Tools",domain:"Assessment and Diagnostic Tools",domainCn:"心理健康評估與診斷工具",pos:"Noun 名詞",abbr:"MMSE",
+def:"A brief cognitive assessment tool used to screen for cognitive impairment and dementia. It evaluates orientation, memory, attention, calculation, language, and visuospatial abilities.",
+defCn:"一種簡短的認知評估工具，用於篩查認知障礙和癡呆。評估定向力、記憶力、注意力、計算力、語言和視覺空間能力。",
+coll:["Cognitive Screening Scale 認知篩查量表","Dementia Assessment Tool 癡呆評估工具"],
+ety:"",etyCn:"",
+rem:"Total score 30 points; typically a score above 24 is considered normal cognitive function.",
+remCn:"總分30分，通常得分高於24分被認為認知功能正常。"}
+];
+
+let activeCat="all";
+function esc(s){let d=document.createElement('div');d.textContent=s;return d.innerHTML;}
+function nl2br(s){return s?s.replace(/\n/g,'<br>'):''}
+function setCat(btn){
+document.querySelectorAll('.cat-btn').forEach(b=>b.classList.remove('active'));
+btn.classList.add('active');
+activeCat=btn.dataset.cat;
+render();
+}
+function render(){
+const q=document.getElementById('search').value.toLowerCase();
+const filtered=T.filter(t=>{
+const matchCat=activeCat==='all'||t.cat===activeCat;
+const matchQ=!q||t.en.toLowerCase().includes(q)||t.tc.includes(q)||t.sc.includes(q)||(t.abbr&&t.abbr.toLowerCase().includes(q))||t.domain.toLowerCase().includes(q);
+return matchCat&&matchQ;
+});
+document.getElementById('showing').innerHTML='Showing <strong>'+filtered.length+'</strong> of <strong>'+T.length+'</strong> terms';
+const list=document.getElementById('list');
+list.innerHTML=filtered.map(t=>{
+const abbrHtml=t.abbr?'<span class="tag-ab">'+esc(t.abbr)+'</span>':'';
+const catLabel=t.cat;
+const collHtml=t.coll.length?'<div class="coll-tags">'+t.coll.map(c=>'<span class="coll-tag">'+esc(c)+'</span>').join('')+'</div>':'<span class="no-data">—</span>';
+const etyHtml=t.ety?('<p>'+nl2br(esc(t.ety))+'</p>'+(t.etyCn?'<p class="cn">'+nl2br(esc(t.etyCn))+'</p>':'')):'<span class="no-data">—</span>';
+const remHtml=t.rem?('<p>'+nl2br(esc(t.rem))+'</p>'+(t.remCn?'<p class="cn">'+nl2br(esc(t.remCn))+'</p>':'')):'<span class="no-data">—</span>';
+return `<div class="card" id="${t.id}">
+<div class="card-head" onclick="toggle('${t.id}')">
+<span class="badge">${t.id}</span>
+<div class="card-info">
+<div class="card-en">${esc(t.en)}</div>
+<div class="card-cn">${esc(t.tc)}｜${esc(t.sc)}</div>
+</div>
+<div class="card-tags">${abbrHtml}<span class="tag-cat">${esc(catLabel)}</span></div>
+<span class="arrow">▼</span>
+</div>
+<div class="card-body">
+<div class="grid">
+<div class="sec"><div class="sec-label">📁 DOMAIN 領域</div><p><strong>${esc(t.domain)}</strong></p><p class="cn">${esc(t.domainCn)}</p></div>
+<div class="sec"><div class="sec-label">✏️ PART OF SPEECH 詞性</div><span class="pos-tag">${esc(t.pos)}</span></div>
+<div class="sec fw"><div class="sec-label">📖 DEFINITION 定義</div><p>${nl2br(esc(t.def))}</p><p class="cn">${nl2br(esc(t.defCn))}</p></div>
+<div class="sec fw"><div class="sec-label">🔗 COLLOCATIONS / SYNONYMS 搭配詞 / 近義詞</div>${collHtml}</div>
+<div class="sec"><div class="sec-label">📜 ETYMOLOGY 詞源</div>${etyHtml}</div>
+<div class="sec"><div class="sec-label">💡 REMARKS 備註</div>${remHtml}</div>
+</div>
+</div>
+</div>`;
+}).join('');
+}
+function toggle(id){document.getElementById(id).classList.toggle('open');}
+window.addEventListener('scroll',()=>{
+document.getElementById('scrollBtn').classList.toggle('show',window.scrollY>400);
+});
+render();
+</script>
+</body>
+</html>
